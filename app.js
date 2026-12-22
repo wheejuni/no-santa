@@ -42,10 +42,16 @@ if (typeof document !== "undefined") {
     const V = calc(L, +$("d").value, +$("w").value, +$("p").value);
     document.querySelectorAll("[data-t]").forEach(el => el.innerHTML = fill(T[el.dataset.t], V, true));
   };
-  ["d", "w", "p"].forEach(id => $(id).oninput = render);
-  $("lang").onchange = e => location.href = BASE + (e.target.value === "en" ? "" : e.target.value + "/");
+  const track = (name, params) => window.gtag && gtag("event", name, params);
+  ["d", "w", "p"].forEach(id => {
+    $(id).oninput = render;
+    $(id).onchange = () => track("slider_change", { slider: { d: "distance", w: "gift_weight", p: "gift_price" }[id], value: +$(id).value });
+  });
+  document.querySelectorAll(".share a").forEach(a => a.onclick = () => track("share", { method: a.textContent, content_type: "page" }));
+  $("lang").onchange = e => (track("select_language", { language: e.target.value }), location.href = BASE + (e.target.value === "en" ? "" : e.target.value + "/"));
 
   $("launch").onclick = () => {
+    track("launch_sleigh");
     const s = $("sleigh");
     s.classList.remove("go"); $("boom").style.display = "none"; s.textContent = "🦌🦌🛷🎅";
     requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add("go")));
@@ -54,10 +60,12 @@ if (typeof document !== "undefined") {
 
   const url = location.origin + location.pathname;
   $("share").onclick = async () => {
+    if (navigator.share) track("share", { method: "native", content_type: "page" }); // else copy click tracks it
     if (navigator.share) { try { await navigator.share({ title: T.seoTitle, text: T.shareText, url }); } catch {} }
     else $("copy").click();
   };
   $("copy").onclick = async () => {
+    track("share", { method: "copy_link", content_type: "page" });
     await navigator.clipboard.writeText(url);
     $("copy").textContent = T.copied;
     setTimeout(render, 1500);
