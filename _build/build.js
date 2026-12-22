@@ -2,7 +2,7 @@
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 process.chdir(path.join(__dirname, ".."));
 const I18N = require("../i18n.js"), { calc, fill } = require("../app.js");
-const SITE = "https://wheejuni.github.io/no-santa/";
+const SITE = "https://nosanta.wheejuni.com/";
 const LANGS = Object.keys(I18N);
 const url = l => SITE + (l === "en" ? "" : l + "/");
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -53,7 +53,7 @@ for (const L of LANGS) {
   // OG image via headless Chrome
   fs.mkdirSync("og", { recursive: true });
   const og = `/tmp/og-${L}.html`;
-  fs.writeFileSync(og, `<!doctype html><html lang="${L}" dir="${L === "ar" ? "rtl" : "ltr"}"><meta charset="utf-8"><body style="margin:0;width:1200px;height:630px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(#0b1033,#2b3f8f);color:#fff;font-family:'Noto Sans','Noto Sans CJK KR',sans-serif"><div style="font-size:150px">🎅❌🦌🎁</div><div style="font-size:60px;font-weight:800;padding:0 60px;line-height:1.2">${esc(T.seoTitle.replace(/🎅\s*/, ""))}</div><div style="font-size:28px;opacity:.7;margin-top:20px">wheejuni.github.io/no-santa</div></body></html>`);
+  fs.writeFileSync(og, `<!doctype html><html lang="${L}" dir="${L === "ar" ? "rtl" : "ltr"}"><meta charset="utf-8"><body style="margin:0;width:1200px;height:630px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(#0b1033,#2b3f8f);color:#fff;font-family:'Noto Sans','Noto Sans CJK KR',sans-serif"><div style="font-size:150px">🎅❌🦌🎁</div><div style="font-size:60px;font-weight:800;padding:0 60px;line-height:1.2">${esc(T.seoTitle.replace(/🎅\s*/, ""))}</div><div style="font-size:28px;opacity:.7;margin-top:20px">nosanta.wheejuni.com</div></body></html>`);
   execFileSync("google-chrome", ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--window-size=1200,630", `--screenshot=${path.resolve("og", L + ".png")}`, "file://" + og], { stdio: "ignore" });
 }
 

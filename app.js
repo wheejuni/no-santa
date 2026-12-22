@@ -27,7 +27,7 @@ if (typeof module !== "undefined") module.exports = { calc, fill };
 
 if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id);
-  const L = document.documentElement.lang, T = I18N[L], BASE = "/no-santa/";
+  const L = document.documentElement.lang, T = I18N[L], BASE = "/";
 
   // Root page (English, x-default): send first-time visitors to their language once per session.
   if (L === "en" && !sessionStorage.picked) {
