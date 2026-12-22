@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{seoTitle}}</title>
+<meta name="description" content="{{seoDesc}}">
+<meta name="keywords" content="{{kw}}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="author" content="No Santa Project">
+<meta name="theme-color" content="#0b1033">
+<link rel="canonical" href="{{url}}">
+{{hreflang}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="No Santa 🎅❌">
+<meta property="og:url" content="{{url}}">
+<meta property="og:title" content="{{seoTitle}}">
+<meta property="og:description" content="{{seoDesc}}">
+<meta property="og:image" content="{{img}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{lang}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{seoTitle}}">
+<meta name="twitter:description" content="{{seoDesc}}">
+<meta name="twitter:image" content="{{img}}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎅</text></svg>">
+<script type="application/ld+json">{{jsonld}}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans Arabic","Noto Sans Devanagari",sans-serif;color:#f4f7ff;background:linear-gradient(#0b1033,#1b2a6b 60%,#2b3f8f);background-attachment:fixed;line-height:1.6;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:16px}
+header{text-align:center;padding:48px 0 24px}
+h1{font-size:clamp(2rem,7vw,3.4rem);margin:.2em 0;line-height:1.15}
+.big{font-size:5rem}
+.sub{font-size:1.2rem;opacity:.9}
+.lang{position:sticky;top:8px;z-index:2;display:flex;justify-content:flex-end}
+select{font-size:1rem;padding:6px 10px;border-radius:10px;border:0;background:#fff;color:#123}
+section{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:22px;margin:22px 0;backdrop-filter:blur(4px)}
+h2{margin:.1em 0 .4em;font-size:1.5rem}
+h3{margin:1em 0 .2em;font-size:1.15rem}
+p{font-size:1.1rem;margin:.5em 0}
+b,.n{color:#ffd54a}
+label{display:block;font-weight:600;margin-top:10px}
+input[type=range]{width:100%;accent-color:#ff5a5a;height:28px}
+button{font:inherit;font-size:1.1rem;font-weight:700;padding:12px 20px;border-radius:14px;border:0;background:#ff5a5a;color:#fff;cursor:pointer;margin:6px 4px 0 0}
+button:active{transform:scale(.96)}
+#sleigh{font-size:2.4rem;white-space:nowrap;transition:transform 1.2s cubic-bezier(.6,0,1,1)}
+#sleigh.go{transform:translateX(110vw)}
+[dir=rtl] #sleigh.go{transform:translateX(-110vw)}
+#boom{display:none}
+.verdict{text-align:center;border-color:#ffd54a}
+.share a{color:#fff;display:inline-block;margin:8px 6px 0;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.15);text-decoration:none}
+footer{text-align:center;opacity:.7;font-size:.85rem;padding:20px}
+footer a{color:#fff;margin:0 6px}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+  <div class="lang"><select id="lang" aria-label="Language">{{options}}</select></div>
+  <header>
+    <div class="big" aria-hidden="true">🎅❌</div>
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="sub"></p>
+  </header>
+
+  <section><h2>👶 <span data-t="k_t"></span></h2><p data-t="k_p"></p></section>
+
+  <section><h2>⏰ <span data-t="t_t"></span></h2><p data-t="t_p"></p></section>
+
+  <section>
+    <h2>🚀 <span data-t="s_t"></span></h2>
+    <label for="d" data-t="s_l"></label><input id="d" type="range" min="0.1" max="3" step="0.1" value="1">
+    <p data-t="s_p"></p>
+    <button id="launch" data-t="s_b"></button>
+    <div id="sleigh" aria-hidden="true">🦌🦌🛷🎅</div>
+    <p id="boom" data-t="s_boom"></p>
+  </section>
+
+  <section>
+    <h2>🎁 <span data-t="w_t"></span></h2>
+    <label for="w" data-t="w_l"></label><input id="w" type="range" min="0.1" max="5" step="0.1" value="1">
+    <p data-t="w_p"></p>
+  </section>
+
+  <section>
+    <h2>💰 <span data-t="b_t"></span></h2>
+    <label for="p" data-t="b_l"></label><input id="p" type="range" min="1" max="200" step="1" value="20">
+    <p data-t="b_p"></p>
+  </section>
+
+  <section><h2>🍪 <span data-t="c_t"></span></h2><p data-t="c_p"></p></section>
+
+  <section><h2>🧊 <span data-t="n_t"></span></h2><p data-t="n_p"></p></section>
+
+  <section class="verdict">
+    <h2>⚖️ <span data-t="v_t"></span></h2>
+    <p data-t="v_p"></p>
+    <p><b data-t="v_s"></b></p>
+    <button id="share" data-t="share"></button>
+    <button id="copy" data-t="copy"></button>
+    <div class="share">{{sharelinks}}</div>
+  </section>
+
+  <section>
+    <h2>❓ <span data-t="faq_t"></span></h2>
+    {{faq}}
+  </section>
+
+  <footer>
+    <nav>{{langlinks}}</nav>
+    <p>🎄 2.4B children (UNICEF) · 31h night (time zones) · sound 343 m/s · Eiffel Tower ≈ 10,100 t · ~5M reindeer on Earth</p>
+  </footer>
+</main>
+<script src="/no-santa/i18n.js"></script>
+<script src="/no-santa/app.js"></script>
+</body>
+</html>
